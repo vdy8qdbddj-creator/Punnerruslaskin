@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111827">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Punnerrukset">
+  <title>Punnerruslaskin</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div>
+        <h1>Punnerruslaskin</h1>
+        <p>100 punnerrusta / päivä</p>
+      </div>
+      <button id="installBtn" hidden>Asenna</button>
+    </header>
+
+    <main>
+      <section id="tab-stats" class="tab active">
+        <div class="card input-card">
+          <label for="dateInput">Päivä</label>
+          <input id="dateInput" type="date">
+          <label for="countInput">Punnerrukset</label>
+          <input id="countInput" type="number" min="0" step="1" inputmode="numeric" placeholder="0">
+          <button id="saveBtn">Tallenna / lisää</button>
+        </div>
+
+        <div class="card controls">
+          <div class="segmented">
+            <button data-view="year" class="active">Vuosi</button>
+            <button data-view="month">Kuukausi</button>
+            <button data-view="week">Viikko</button>
+          </div>
+          <div class="period-row">
+            <button id="prevPeriod">‹</button>
+            <strong id="periodTitle"></strong>
+            <button id="nextPeriod">›</button>
+          </div>
+        </div>
+
+        <div class="card summary">
+          <div>
+            <span id="totalPushups">0</span>
+            <small>punnerrusta</small>
+          </div>
+          <div>
+            <span id="targetPercent">0 %</span>
+            <small>tavoitteesta</small>
+          </div>
+          <div>
+            <span id="periodTarget">0</span>
+            <small>jakson tavoite</small>
+          </div>
+        </div>
+
+        <div class="card chart-card">
+          <canvas id="chart" height="260"></canvas>
+        </div>
+      </section>
+
+      <section id="tab-list" class="tab">
+        <div class="card">
+          <h2>Syötetyt arvot</h2>
+          <div id="entriesList" class="entries"></div>
+        </div>
+      </section>
+    </main>
+
+    <nav>
+      <button data-tab="stats" class="active">Diagrammit</button>
+      <button data-tab="list">Lista</button>
+    </nav>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
